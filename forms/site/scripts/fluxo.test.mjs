@@ -5,9 +5,8 @@ import assert from 'node:assert/strict';
 import { PERGUNTAS, RAMOS, etapas, totalEtapas, validarCampo, whatsappValido, calcularScore, MENSAGENS } from '../assets/js/fluxo.js';
 
 test('cada ramo tem o número de etapas das telas', () => {
-  assert.equal(totalEtapas('site'), 4);
-  assert.equal(totalEtapas('trafego'), 5);
-  assert.equal(totalEtapas('ambos'), 6);
+  assert.deepEqual(Object.keys(RAMOS), ['landing_page', 'site', 'sistema', 'app']);
+  Object.keys(RAMOS).forEach((ramo) => assert.equal(totalEtapas(ramo), 4, ramo));
   assert.equal(totalEtapas(''), 4, 'antes da escolha mostra "de 4"');
 });
 
@@ -25,6 +24,19 @@ test('ramo site pergunta se já tem site e quanto quer investir', () => {
   const ids = RAMOS.site.flatMap((e) => e.campos.map((c) => c.id));
   assert.ok(ids.includes('tem_site'));
   assert.ok(ids.includes('investimento_site'));
+});
+
+test('sistema e app perguntam como resolve hoje e quanto quer investir', () => {
+  ['sistema', 'app'].forEach((ramo) => {
+    const ids = RAMOS[ramo].flatMap((e) => e.campos.map((c) => c.id));
+    assert.ok(ids.includes('hoje_usa'), ramo);
+    assert.ok(ids.includes('investimento_sistema'), ramo);
+  });
+});
+
+test('nenhuma pergunta fala de anúncio ou tráfego', () => {
+  const texto = JSON.stringify({ PERGUNTAS, RAMOS }).toLowerCase();
+  ['anúncio', 'anuncia', 'tráfego', 'verba'].forEach((termo) => assert.ok(!texto.includes(termo), termo));
 });
 
 test('a última etapa de cada ramo tem início e campo opcional', () => {
@@ -52,14 +64,14 @@ test('e-mail, nome, opções e campo opcional', () => {
   assert.equal(validarCampo('nome', ''), MENSAGENS.nome);
   assert.equal(validarCampo('interesse', 'site'), '');
   assert.equal(validarCampo('interesse', 'outra'), MENSAGENS.escolha);
-  assert.equal(validarCampo('canais', []), MENSAGENS.multi);
-  assert.equal(validarCampo('canais', ['WhatsApp', 'Instagram']), '');
-  assert.equal(validarCampo('canais', ['Inventado']), MENSAGENS.multi);
+  assert.equal(validarCampo('interesse', 'trafego'), MENSAGENS.escolha);
+  assert.equal(validarCampo('usuarios', 'Minha equipe'), '');
+  assert.equal(validarCampo('usuarios', 'Inventado'), MENSAGENS.escolha);
   assert.equal(validarCampo('extra', ''), '');
   assert.equal(validarCampo('extra', 'x'.repeat(601)), MENSAGENS.longo);
 });
 
-test('score de 0 a 9 nos três ramos', () => {
+test('score de 0 a 9 nos quatro ramos', () => {
   assert.equal(calcularScore('site', {
     investimento_site: 'Acima de R$ 5.000', inicio: 'Agora', tem_site: 'Sim, já tenho', objetivo_site: 'Vender online',
   }), 9);
@@ -69,10 +81,16 @@ test('score de 0 a 9 nos três ramos', () => {
   assert.equal(calcularScore('site', {
     investimento_site: 'R$ 1.000 a 3.000', inicio: 'Em até 30 dias', tem_site: 'Ainda não tenho', objetivo_site: 'Receber contatos',
   }), 5, 'lead de site comum já pode chegar a 5');
-  assert.equal(calcularScore('trafego', {
-    verba: 'R$ 1.000 a 3.000', inicio: 'Agora', ja_anuncia: 'Já anunciei e parei', objetivo_anuncios: 'Mais mensagens no WhatsApp',
-  }), 7);
-  assert.equal(calcularScore('ambos', {
-    verba: 'Acima de R$ 15.000', inicio: 'Agora', ja_anuncia: 'Sim', objetivo_site: 'Receber contatos',
+  assert.equal(calcularScore('landing_page', {
+    investimento_site: 'R$ 3.000 a 5.000', inicio: 'Agora', tem_site: 'Sim, já tenho', objetivo_site: 'Receber contatos',
+  }), 8);
+  assert.equal(calcularScore('sistema', {
+    investimento_sistema: 'Acima de R$ 30.000', inicio: 'Agora', hoje_usa: 'Uso outro sistema', tipo_sistema: 'Área do cliente',
   }), 9);
+  assert.equal(calcularScore('app', {
+    investimento_sistema: 'Até R$ 5.000', inicio: 'Só estou pesquisando', hoje_usa: 'Ainda não resolvo', tipo_app: 'Outro',
+  }), 0);
+  assert.equal(calcularScore('app', {
+    investimento_sistema: 'R$ 5.000 a 15.000', inicio: 'Em até 30 dias', hoje_usa: 'Ainda não resolvo', tipo_app: 'Loja ou delivery',
+  }), 5);
 });

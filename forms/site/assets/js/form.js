@@ -410,8 +410,7 @@ async function enviar() {
       const r = state.respostas;
       store.set(STORAGE_LEAD, {
         interesse: interesse(),
-        faixa_verba: r.verba || '',
-        faixa_site: r.investimento_site || '',
+        faixa_site: r.investimento_site || r.investimento_sistema || '',
         enviado: Date.now(),
       });
       store.del(STORAGE);

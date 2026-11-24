@@ -2,7 +2,7 @@
 
 Página única que recebe o clique do perfil @thalyta.web e leva para o formulário (diagnóstico), a landing page ou o WhatsApp.
 
-Endereço planejado: **https://biothalyta.vercel.app** (projeto Vercel `biothalyta`, Root Directory `link-bio/site`).
+Endereço planejado: **https://link.thalyta.click** (projeto Vercel `biothalyta`, Root Directory `link-bio/site`).
 
 Não há build. A pasta inteira é o site publicado (Vercel, `vercel.json` com `cleanUrls` e cache longo em `/assets`).
 
@@ -44,7 +44,7 @@ link-bio/site/
 
 - **UTMs:** todo link com `data-out` recebe `utm_source=instagram&utm_medium=bio&utm_campaign=link_da_bio&utm_content=<data-out>`.
 - **Quero meu diagnóstico:** com `formUrl` vazio abre o WhatsApp com "Oi, Thalyta! Vim pelo Instagram e quero meu diagnóstico.". Com `formUrl` preenchido, abre o formulário com as UTMs e `pagina_origem=link_da_bio`.
-- **Falar no WhatsApp:** "Oi, Thalyta! Vim pelo Instagram e quero conversar sobre site e anúncios."
+- **Falar no WhatsApp:** "Oi, Thalyta! Vim pelo Instagram e quero conversar sobre o meu projeto."
 - **Sites da vitrine:** abrem em nova aba; o cartão inteiro é clicável.
 - **Eventos:** `click_bio_lp` (Meu portfólio e os três "Ver detalhes", com `botao`), `click_bio_form`, `click_bio_whatsapp`, `click_bio_site_<nome>`, `swipe_servicos` (com `card` e `servico`).
 - **Carrossel:** scroll-snap nativo, um card por vez com a ponta do próximo à mostra. O indicador acompanha o card e também funciona por toque e pelas setas do teclado.

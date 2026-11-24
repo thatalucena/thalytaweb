@@ -36,7 +36,15 @@ var COLUNAS = [
 // Colunas manuais, só criadas no cabeçalho.
 var MANUAIS = ['Responsável', 'Observações', 'Data do contato', 'Reunião marcada'];
 
-var INTERESSES = { trafego: 'Tráfego pago', site: 'Site', ambos: 'Os dois' };
+var INTERESSES = {
+  landing_page: 'Landing page',
+  site: 'Site',
+  sistema: 'Sistema',
+  app: 'App',
+  // Leads antigos, de antes do foco em web e app (11/2026).
+  trafego: 'Tráfego pago',
+  ambos: 'Os dois',
+};
 
 function doPost(e) {
   var lock = LockService.getScriptLock();

@@ -23,8 +23,7 @@ const lead = store.get(STORAGE_LEAD);
 if (lead && !lead.convertido) {
   trackLead({
     interesse: lead.interesse,
-    faixa_verba: lead.faixa_verba || lead.faixa_site || 'nao_informado',
-    faixa_site: lead.faixa_site || '',
+    faixa_investimento: lead.faixa_site || 'nao_informado',
   });
   store.set(STORAGE_LEAD, { ...lead, convertido: true });
 }

@@ -1,26 +1,26 @@
 # Thalyta Lucena
 
-> Desenvolvedora de sites e gestora de tráfego pago (Meta e Google), com base em Fortaleza/CE e atendimento 100% online para todo o Brasil. Une site e anúncios no mesmo plano, com foco em conversão e atendimento direto com quem planeja e executa.
+> Desenvolvedora de landing pages, sites, sistemas web e apps sob medida, com base em Fortaleza/CE e atendimento 100% online para todo o Brasil. Foco em conversão e atendimento direto com quem planeja e executa.
 
 ## Serviços
 
-- Sites (foco principal): institucional, venda, landing page, portfólio, catálogo, e-commerce e link da bio. Planejamento, personas, copy, identidade, página, hospedagem, mapeamento de conversões e integrações. Construídos para SEO, GEO e AEO: texto real em HTML, schema, FAQ estruturado e velocidade medida.
-- Gestão de tráfego pago: Meta Ads e Google Ads. Análise inicial, planejamento, configuração da BM, roteiros e copys para criativos, configuração das campanhas, relatório semanal e reunião mensal de dados.
-- Estratégia de mídia paga: diagnóstico de conta, metas e distribuição de verba por etapa do funil.
+- Landing pages: páginas com um objetivo só, para captar contatos, vender uma oferta ou lançar um produto. Copy, design, formulário integrado ao WhatsApp e conversões medidas.
+- Sites: institucional, venda, portfólio, catálogo, e-commerce e link da bio. Planejamento, personas, copy, identidade, páginas, hospedagem, mapeamento de conversões e integrações. Construídos para SEO, GEO e AEO: texto real em HTML, schema, FAQ estruturado e velocidade medida.
+- Sistemas web: painéis de gestão, áreas do cliente, agendamentos, controles internos e plataformas com login, feitos para a rotina do negócio.
+- Apps: aplicativos para os clientes ou para a equipe do negócio.
 
 ## Preços e condições
 
-- Site: sob orçamento, com taxa de manutenção mensal. Prazo médio de 10 dias úteis depois que o material chega. Duas rodadas de ajuste inclusas e 15 a 30 dias de ajustes após a entrega.
-- Gestão de tráfego: a partir de R$ 1.000 por mês de honorário, mínimo de 3 meses. A verba dos anúncios é paga direto na plataforma, à parte. Campanhas no ar em cerca de 15 dias.
+- Landing page: a partir de R$ 500. Entrega em 2 a 3 dias úteis depois que o material chega.
+- Site: a partir de R$ 2.000. Entrega em 5 dias úteis depois que o material chega.
+- Landing page e site: taxa de manutenção mensal, duas rodadas de ajuste inclusas e 15 a 30 dias de ajustes após a entrega.
+- Sistema e app: a partir de R$ 5.000. Prazo definido pelo escopo, por escrito, antes de começar.
 - Diagnóstico inicial gratuito.
 
-## Resultados com fonte
+## Números
 
-- Linda Colchões: R$ 800 mil de faturamento no primeiro mês de campanha com R$ 22 mil investidos em mídia (36x).
-- Tec Store (ago a set/2026): R$ 8.640 em vendas atribuídas aos anúncios com R$ 982 investidos (8,8x), 210 conversas no Direct, R$ 3,50 por conversa no melhor público.
-- Coronel Lucas (agosto/2026): 132 mil visualizações, 53,2 mil de alcance, 2,1 mil cliques no link e 739 novos seguidores.
 - Mais de 150 clientes em 5 anos e mais de R$ 20 milhões em faturamento gerado para clientes.
-- Resultados variam por negócio, verba e mercado. Metas são apresentadas em faixas, sem promessa de número.
+- Resultados variam por negócio e mercado, sem promessa de número.
 
 ## Portfólio de sites
 
@@ -30,17 +30,21 @@
 - Esmalteria da Jana (https://esmalteria-da-jana.vercel.app/): esmalteria em João Pessoa.
 - Clínica Analice Sousa (https://www.clinicaanalicesousa.com/): harmonização íntima masculina.
 
+## Portfólio de sistemas e apps
+
+- Lumina Aprova (https://luminastd.click/): plataforma de aprovação de conteúdo para agências. O cliente aprova posts, anúncios, vídeos e sites por um link, sem login; a equipe agenda no Instagram e acompanha os resultados de cada perfil, com a marca da agência.
+
 ## Páginas
 
-- Serviços: https://thalytalucena.vercel.app/servicos
-- Portfólio: https://thalytalucena.vercel.app/portfolio
-- Processo: https://thalytalucena.vercel.app/processo
-- Dúvidas frequentes: https://thalytalucena.vercel.app/duvidas
+- Serviços: https://thalyta.click/servicos
+- Portfólio: https://thalyta.click/portfolio
+- Processo: https://thalyta.click/processo
+- Dúvidas frequentes: https://thalyta.click/duvidas
 
 ## Contato
 
 - WhatsApp: +55 85 99424-9599 (resposta no mesmo dia útil)
 - E-mail: thalucena9@gmail.com
 - Instagram: https://www.instagram.com/thalyta.web/
-- Site: https://thalytalucena.vercel.app/
+- Site: https://thalyta.click/
 - CNPJ: 51.890.738/0001-02

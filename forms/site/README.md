@@ -1,8 +1,8 @@
 # Formulário · Thalyta Lucena
 
-Formulário em etapas que qualifica leads de site, tráfego pago ou os dois. Grava no Supabase e na planilha do Google.
+Formulário em etapas que qualifica leads de landing page, site, sistema e app. Grava no Supabase e na planilha do Google.
 
-Endereço planejado: **https://contatothalyta.vercel.app** (projeto Vercel `contatothalyta`, Root Directory **`forms/site`**).
+Endereço planejado: **https://contato.thalyta.click** (projeto Vercel `contatothalyta`, Root Directory **`forms/site`**).
 
 Sem build. HTML, CSS e JavaScript puros (ES modules) com GSAP 3.12.5 e Lenis 1.1.13. A única parte de servidor é a função `api/lead.js`, que guarda a chave do Supabase.
 
@@ -46,9 +46,10 @@ forms/
 
 ## Comportamento
 
-- **Ramos:** Site (4 etapas) · Tráfego pago (5) · Os dois (6). O contador "Etapa X de N" se ajusta assim que a pessoa escolhe.
-- **Ramo Site:** além das perguntas do briefing, pergunta "Você já tem site?" (etapa 2) e "Qual valor pretende investir no seu site?" (etapa 3). As duas entram no score.
-- **`?interesse=site|trafego|ambos`:** a pergunta "Você está buscando" some, mas nome, WhatsApp e e-mail continuam na etapa 1. Também lê `utm_*` e `pagina_origem`.
+- **Ramos (24/11/2026, foco em web e app):** Landing page · Site · Sistema · App, todos com 4 etapas. O antigo ramo de tráfego (e "Os dois") saiu; leads antigos continuam no banco com `trafego`/`ambos`.
+- **Landing page e Site:** "Você já tem site?" e "Qual valor pretende investir...?" (Até R$ 1.000 · 1.000 a 3.000 · 3.000 a 5.000 · Acima de 5.000 · Não sei).
+- **Sistema e App:** tipo, o que precisa fazer, quem usa (sistema) ou onde funciona (app), "Como você resolve isso hoje?" e faixas próprias (Até R$ 5.000 · 5.000 a 15.000 · 15.000 a 30.000 · Acima de 30.000 · Não sei).
+- **`?interesse=landing_page|site|sistema|app`:** a pergunta "O que você quer construir?" some, mas nome, WhatsApp e e-mail continuam na etapa 1. Também lê `utm_*` e `pagina_origem`.
 - **Etapa 1:** ao tocar em Continuar, salva em segundo plano com `status = parcial` (a pessoa não espera). Se voltar e corrigir o contato, o mesmo registro é atualizado.
 - **Envio final:** atualiza o mesmo registro para `completo` (validado por um token que só aquele navegador tem). Se a etapa 1 não tiver salvo, cria o registro já completo.
 - **Voltar e recarregar:** respostas preservadas (sessionStorage da aba).
@@ -56,8 +57,8 @@ forms/
 - **Consentimento:** já vem marcado (decisão de 25/10/2026). Se a pessoa desmarcar, não envia.
 - **Botão Enviar:** vira "Enviando..." e trava. Se a rede falhar, aparece "Não consegui enviar. Confere sua internet e tenta de novo, suas respostas continuam aqui." e o botão volta ao normal.
 - **Anti-spam:** honeypot `empresa_site` (preenchido = responde ok e não grava), limite de 5 registros novos por IP por hora (guarda só o hash do IP), validação com Zod.
-- **Score (0 a 9), no servidor:** investimento (verba de anúncio, ou valor do site no ramo Site) 0 a 4 · início 0 a 3 · já anuncia ou já tem site +1 · objetivo diferente de "Outro" +1. 5 ou mais: chamar no mesmo dia.
-- **Eventos:** `form_start`, `form_step_1…N` (com `interesse` e `etapa`), `select_interesse`, `form_abandon` (com a etapa, ao sair sem enviar), `generate_lead` no obrigado (GA4 + Pixel `Lead`, com `interesse`, `faixa_verba` e `faixa_site`), `click_whatsapp`, `click_instagram`. O `generate_lead` dispara uma vez por envio; recarregar o obrigado não repete.
+- **Score (0 a 9), no servidor:** investimento (faixa de LP e site, ou de sistema e app) 0 a 4 · início 0 a 3 · já tem site, ou já resolve com planilha ou outro sistema, +1 · objetivo ou tipo diferente de "Outro" +1. A faixa vai para a coluna `faixa_site`; `faixa_verba` fica só nos leads antigos. 5 ou mais: chamar no mesmo dia.
+- **Eventos:** `form_start`, `form_step_1…N` (com `interesse` e `etapa`), `select_interesse`, `form_abandon` (com a etapa, ao sair sem enviar), `generate_lead` no obrigado (GA4 + Pixel `Lead`, com `interesse` e `faixa_investimento`), `click_whatsapp`, `click_instagram`. O `generate_lead` dispara uma vez por envio; recarregar o obrigado não repete.
 - **Movimento:** entrada da página, troca de etapa deslizando no sentido da navegação, pulinho ao escolher opção, tremor curto no erro, barra de progresso preenchendo, estrela girando no obrigado. Lenis só na roda do mouse e no trackpad. Com `prefers-reduced-motion`, nada se mexe.
 
 ## Comandos
@@ -185,14 +186,14 @@ Com os 4 valores em mãos, dá para testar tudo no seu computador:
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `APPS_SCRIPT_URL`
    - `APPS_SCRIPT_SECRET`
-4. **Deploy**. Ao terminar, abra `https://contatothalyta.vercel.app`.
+4. **Deploy**. Ao terminar, abra `https://contato.thalyta.click`.
 5. Se mudar uma variável depois, faça **Redeploy** (as funções só leem as variáveis novas num deploy novo).
 
 ### 4. Teste depois de publicar
 
 1. Preencha a etapa 1 e avance. No Supabase (**Table Editor** > `leads`) deve aparecer a linha com `status = parcial`; na planilha, a linha em até 1 minuto.
 2. Termine o formulário. A mesma linha vira `completo`, com `score`, nos dois lugares.
-3. Repita nos três ramos (`/?interesse=site`, `/?interesse=trafego`, `/?interesse=ambos`) no iPhone e no Android, e abrindo o link pelo Instagram.
+3. Repita nos quatro ramos (`/?interesse=landing_page`, `/?interesse=site`, `/?interesse=sistema`, `/?interesse=app`) no iPhone e no Android, e abrindo o link pelo Instagram.
 4. Se algo não gravar: Vercel > projeto > **Logs** (filtre por `/api/lead`). Erro `Supabase 401`: chave errada. `Planilha recusou`: segredo diferente nos dois lados ou implantação sem "Qualquer pessoa".
 5. Honeypot: no computador, abra o DevTools > Console, rode `document.querySelector('#empresa_site').value = 'teste'` e envie; nada deve ser gravado.
 6. Limite por IP: o 6º cadastro novo na mesma hora, da mesma rede, mostra "Recebi muitos envios daqui agora...".
@@ -206,5 +207,5 @@ Com os 4 valores em mãos, dá para testar tudo no seu computador:
 
 ### 6. Ligar a LP e o link da bio ao formulário
 
-1. Em `landing-page/assets/js/config.js` e `link-bio/site/assets/js/config.js`, preencha `formUrl: 'https://contatothalyta.vercel.app/'`.
+1. Em `landing-page/assets/js/config.js` e `link-bio/site/assets/js/config.js`, preencha `formUrl: 'https://contato.thalyta.click/'`.
 2. Publique os dois. Os botões passam a abrir o formulário com `?interesse=`, as UTMs e `pagina_origem`.

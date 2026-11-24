@@ -1,7 +1,7 @@
 # Projeto Thalyta Lucena · Guia mestre
 
 > Documento de direcionamento para novos chats, alterações futuras e para a criação do **link da bio** e do **formulário**.
-> Atualizado em 25/10/2026. Se algo mudar, atualize aqui e no `contexto/00-fundacao.md`.
+> Atualizado em 24/11/2026 (foco em web e app, domínio thalyta.click). Se algo mudar, atualize aqui e no `contexto/00-fundacao.md`.
 
 **Como usar em um chat novo:** peça para ler este arquivo primeiro. Ele resume tudo e aponta para os arquivos detalhados.
 
@@ -9,17 +9,17 @@
 
 ## 1. Visão geral
 
-Três peças, mesma marca, mesmo objetivo: gerar leads qualificados para **sites** (foco) e **tráfego pago** (upsell).
+Três peças, mesma marca, mesmo objetivo: gerar leads qualificados para **landing pages, sites, sistemas web e apps**. Desde 24/11/2026 **tráfego pago saiu da comunicação** (serviço, cases e ramo do formulário).
 
 | Peça | Status | Endereço | Papel |
 |---|---|---|---|
-| Landing page (site principal) | **Pronta e publicada** | https://thalytalucena.vercel.app | Explica, prova e conduz ao formulário |
-| Link da bio | **Pronto, falta publicar** | `biothalyta.vercel.app` | Converte o clique do Instagram @thalyta.web |
-| Formulário em etapas | **Publicado e conectado** (Supabase + planilha) | https://contatothalyta.vercel.app | Qualifica e grava o lead |
+| Landing page (site principal) | **Pronta e publicada** | https://thalyta.click (www redireciona) | Explica, prova e conduz ao formulário |
+| Link da bio | **Pronto** | https://link.thalyta.click | Converte o clique do Instagram @thalyta.web |
+| Formulário em etapas | **Publicado e conectado** (Supabase + planilha) | https://contato.thalyta.click | Qualifica e grava o lead |
 
 Fluxo: Instagram → link da bio → formulário (principal), landing page ou WhatsApp. Anúncios → landing page → formulário. Todos repassam UTMs por query string.
 
-> A Vercel não aceita subdomínio de subdomínio (`link.thalytalucena.vercel.app` não existe). Enquanto não houver domínio próprio (`{{DOMINIO}}`, Hostinger ou registro.br), cada peça terá seu próprio `*.vercel.app`. Com domínio: `{{DOMINIO}}`, `link.{{DOMINIO}}`, `contato.{{DOMINIO}}`.
+> Domínio `thalyta.click` (registrado na Spaceship, DNS na Spaceship). Na Vercel desde 24/11/2026: `thalyta.click` + `www` (308 para o raiz) no projeto `thalytalucena`, `link.` em `biothalyta`, `contato.` em `contatothalyta`. Os `*.vercel.app` continuam respondendo.
 
 ---
 
@@ -58,26 +58,27 @@ Monorepo: um único repositório no GitHub e um projeto Vercel por pasta, cada u
 ## 3. Marca e negócio (resumo do 00)
 
 - **Nome:** Thalyta Lucena · **Instagram:** @thalyta.web · Fortaleza/CE, atende o Brasil todo, 100% remoto.
-- **Uma frase:** Eu crio o site que vende e os anúncios que levam gente até ele, tudo no mesmo plano, falando direto com você.
+- **Uma frase:** Eu construo landing pages, sites, sistemas e apps para o seu negócio vender e funcionar melhor, falando direto com você.
 - **Público:** pequenos e médios empresários, com ou sem site, que já se frustraram com agência, freelancer ou IA.
 - **Contatos:** WhatsApp (85) 99424-9599 (`5585994249599`) · thalucena9@gmail.com · CNPJ 51.890.738/0001-02.
 - **Atendimento:** "respondo no mesmo dia útil". **Nunca publicar horário.**
 
-### Oferta
-| Serviço | Condição |
-|---|---|
-| Sites (institucional, venda, LP, portfólio, catálogo, e-commerce, link da bio) | Sob orçamento, **com taxa de manutenção mensal**. ~10 dias úteis após receber o material. 2 rodadas de ajuste. |
-| Gestão de tráfego (Meta e Google) | A partir de **R$ 1.000/mês de honorário**, verba de anúncio à parte, **mínimo 3 meses**, implantação ~15 dias. |
-| Estratégia de mídia paga | Diagnóstico, metas, distribuição de verba. |
+### Oferta (24/11/2026)
+| Serviço | Preço | Prazo |
+|---|---|---|
+| Landing pages | **A partir de R$ 500** + manutenção mensal | **2 a 3 dias úteis** depois que o material chega. 2 rodadas de ajuste. |
+| Sites (institucional, venda, portfólio, catálogo, e-commerce, link da bio) | **A partir de R$ 2.000** + manutenção mensal | **5 dias úteis** depois que o material chega. 2 rodadas de ajuste. |
+| Sistemas web e apps | **A partir de R$ 5.000** | **Depende do escopo**, definido por escrito antes de começar. |
 
-Não usar mais "sem fidelidade".
+Tráfego pago e estratégia de mídia **não aparecem mais** em nenhuma peça. Não usar "sem fidelidade".
 
-### Diferenciais (nesta ordem)
-1. Atendimento direto com quem planeja e executa. 2. Site e tráfego pensados juntos. 3. Site com SEO, GEO e AEO (resposta ao "faço com IA"). 4. Relatório em linguagem simples e reunião mensal. 5. Metas em faixas, nunca promessa. 6. 5 anos, +150 clientes, vários nichos.
+### Diferenciais
+1. Atendimento direto com quem planeja e executa. 2. Do planejamento à publicação com uma pessoa só. 3. Site com SEO, GEO e AEO (resposta ao "faço com IA"). 4. Escopo e prazo por escrito. 5. Nunca promessa de número. 6. 5 anos, +150 clientes, vários nichos.
 
 ### Provas autorizadas
 - Números: +150 clientes · +R$ 20 milhões gerados · 5 anos.
-- Cases: **Linda Colchões** (R$ 800 mil no 1º mês com R$ 22 mil em mídia, 36x) · **Tec Store** (R$ 982 → R$ 8.640, 8,8x, 210 conversas, R$ 3,50/conversa) · **Coronel Lucas** (132 mil visualizações, 53,2 mil de alcance, 2,1 mil cliques, 739 seguidores, ago/2026).
+- Cases de tráfego (Linda Colchões, Tec Store, Coronel Lucas): **retirados em 24/11/2026**. O número +R$ 20 milhões e as marcas **ficam** (decisão da Thalyta).
+- Sistemas e apps no portfólio: **Lumina Aprova** (https://luminastd.click, repositório privado `thatalucena/aprova`). Prints tirados em 24/11/2026 da prévia do repositório, com dados de demonstração (Estúdio Exemplo, Padaria Aurora): `lumina-aprova-desktop/mobile.webp` na LP e na bio. Não citar o cliente que usa a instalação sem autorização.
 - Marcas (citação autorizada, em texto; logos só com autorização): Bluefit Academias, Decor Colors, FarmRio Latam, Unifor, UniVS, Unileão, Pixpel, ForFood, Blocok, Prime Plus.
 - Depoimentos reais: Pedro (Clínica Longeva), Lucas (Lok Mob), Noemi Lucena. Texto exato em `contexto/00-fundacao.md`.
 - Portfólio (5 sites, prints de 25/10/2026 em `landing-page/assets/img/portfolio/`):
@@ -166,7 +167,7 @@ Detalhes técnicos completos em `landing-page/README.md`.
 - **Stack real:** HTML, CSS e JS puros (ES modules) + GSAP 3.12.5 + ScrollTrigger + Lenis 1.1.13 (em `assets/vendor/`). Sem build. Vercel com `cleanUrls`.
 - **Páginas:** `/`, `/servicos`, `/portfolio`, `/processo`, `/duvidas`, `/politica-de-privacidade`.
 - **Seções da home (`data-section`):** hero · dor · solucao · diferenciais · servicos · escolha · portfolio · provas · processo · investimento · faq · formulario · rodape.
-- **H1:** "Seu site e seus anúncios trabalhando *juntos* para trazer clientes."
+- **H1 (24/11/2026):** "Sites, sistemas e apps que *trabalham* pelo seu negócio." Selo: "SITE QUE VENDE • APP QUE FUNCIONA •". Interesses: `landing_page`, `site`, `sistema`, `app` (4 cards em "Por onde você quer começar?" e no filtro da seção do formulário).
 - **Config única:** `landing-page/assets/js/config.js` (`whatsapp`, `formUrl`, `gaId`, `metaPixelId`, mensagens de WhatsApp por interesse).
 - **Comportamento dos CTAs (`links.js`, 26/10/2026):** todo botão de diagnóstico leva à seção do formulário da home (`#diagnostico`); nas páginas internas, a `/?interesse=<x>#diagnostico`. Botões com interesse marcam o card do filtro "Você está buscando". Só o botão dessa seção abre o formulário (nova aba) com `?interesse=`, UTMs e `pagina_origem=landing_page`; com `formUrl` vazio, ele abre o WhatsApp com a mensagem do interesse. As UTMs ficam guardadas na sessão para sobreviver à troca de página.
 - **Cache (26/10/2026):** `assets/js` e `assets/css` da LP são revalidados a cada visita (`max-age=0, must-revalidate`); só `vendor`, `fonts` e `img` ficam em cache de 1 ano. Antes tudo era `immutable` e o navegador seguia com o `config.js` antigo (botões indo para o WhatsApp). Os links e imports levam `?v=20261026` só para escapar das cópias antigas; não precisa trocar a cada mudança.
@@ -218,7 +219,7 @@ Briefing completo: `contexto/01-link-da-bio.md` · instruções: `contexto/CLAUD
 
 ### Estrutura (ordem fixa)
 1. **Apresentação:** retrato 4x5 (`thalyta-retrato-4x5`) com o selo "tl", "Thalyta Lucena", @thalyta.web, linha "Sites que vendem e anúncios que trazem cliente, no mesmo plano.", chips `+150 clientes` · `+R$ 20 milhões gerados` · `5 anos de estrada`.
-2. **Carrossel de serviços** (scroll-snap nativo, 1 card por vez, indicador de posição): Sites que convertem · Tráfego pago · Estratégia de mídia paga. Cada card: ícone, título, 1 frase, 3 itens, "Ver detalhes" → `https://thalytalucena.vercel.app/servicos`.
+2. **Carrossel de serviços** (scroll-snap nativo, 1 card por vez, indicador de posição): Landing pages e sites · Sistemas web · Apps (24/11/2026). Cada card: ícone, título, 1 frase, 3 itens, "Ver detalhes" → `https://thalyta.click/servicos#sites|#sistemas|#apps`.
 3. **Botão:** Ver a landing page.
 4. **Botão principal (maior destaque, bordô):** Quero meu diagnóstico → formulário (enquanto não existir, WhatsApp com mensagem, mesma lógica da LP).
 5. **Vitrine:** "Sites que já entreguei", 5 mockups com nome, segmento e link.
@@ -244,12 +245,12 @@ Briefing: `contexto/03-formulario.md` · telas: `forms/ref/` · **código e guia
 HTML, CSS e JS puros + GSAP 3.12.5 + Lenis 1.1.13, sem build, em `forms/site/`. A única parte de servidor é `api/lead.js` (função da Vercel), que valida com Zod, grava no Supabase pela API REST com a chave secreta e manda o lead ao Apps Script. Mesmos tokens, fontes e logo da LP.
 
 - **Fonte única das perguntas:** `forms/site/assets/js/fluxo.js` (ramos, opções, mensagens de erro, score). O navegador monta as telas e a API valida com o mesmo arquivo.
-- **Ramos:** Site 4 etapas · Tráfego 5 · Os dois 6. Máximo de 3 campos por etapa.
+- **Ramos (24/11/2026):** Landing page · Site · Sistema · App, 4 etapas cada. Máximo de 3 campos por etapa. Sistema e app têm faixas próprias: Até R$ 5.000 · 5.000 a 15.000 · 15.000 a 30.000 · Acima de 30.000 · Não sei. **Supabase novo (24/11/2026):** a usuária vai criar outro projeto; nele basta rodar `forms/supabase/schema.sql` inteiro e trocar `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel (projeto contatothalyta). A `migracao-2026-11-24-interesses.sql` só vale para o banco antigo. Apps Script: colar o `Code.gs` novo para a planilha mostrar os nomes dos interesses novos.
 - **Parcial → completo:** etapa 1 salva em segundo plano (`parcial`); o envio final atualiza o mesmo registro com um token que só aquele navegador tem.
 - **Obrigado:** "Recebi seu pedido, obrigada." · "Vou olhar suas respostas com calma e te chamo no WhatsApp no mesmo dia útil." · 3 passos · WhatsApp e Instagram · `generate_lead` uma vez por envio.
 - **Dados:** `forms/supabase/schema.sql` (RLS ligada, sem acesso anon) e `forms/apps-script/Code.gs` (uma linha por lead, atualizada pelo id; colunas manuais preservadas).
 - **Anti-spam:** honeypot, 5 registros novos por IP por hora (só o hash do IP), validação no servidor.
-- **Score 0–9:** investimento (verba de anúncio, ou valor do site no ramo Site) 0–4 · início 0–3 · já anuncia ou já tem site +1 · objetivo fora de "Outro" +1. ≥ 5: chamar no mesmo dia.
+- **Score 0–9:** investimento (faixa de LP/site ou de sistema/app) 0–4 · início 0–3 · já tem site, ou já resolve com planilha/outro sistema, +1 · objetivo ou tipo fora de "Outro" +1. ≥ 5: chamar no mesmo dia.
 - **Env (Vercel):** `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`. Nunca versionar `.env*`.
 - **Eventos:** `form_start`, `form_step_1…N`, `select_interesse`, `form_abandon` (com a etapa), `generate_lead` (GA4, Pixel `Lead`).
 - **Comandos:** `npm run dev` (localhost:4323, banco em memória sem `.env.local`) · `npm test` · `npm run check:copy` · `npm run check:placeholders`.
@@ -272,8 +273,9 @@ HTML, CSS e JS puros + GSAP 3.12.5 + Lenis 1.1.13, sem build, em `forms/site/`. 
 ## 11. Pendências gerais
 1. Preencher `gaId` e `metaPixelId` em `landing-page/assets/js/config.js`.
 2. Medição do formulário: preencher `gaId` e `metaPixelId` em `forms/site/assets/js/config.js`, marcar `generate_lead` como evento principal no GA4 e importar no Google Ads.
-3. Publicar o link da bio (projeto Vercel `biothalyta`, Root Directory `link-bio/site`), testar no navegador do Instagram (iOS e Android) e trocar o link do perfil @thalyta.web.
-4. Comprar domínio e migrar para `{{DOMINIO}}`, `link.` e `contato.`; atualizar sitemap, canonical, OG e `llms.txt`.
+3. Trocar o link do perfil @thalyta.web para https://link.thalyta.click e testar no navegador do Instagram (iOS e Android).
+4. ~~Domínio~~ `thalyta.click` ligado em 24/11/2026 (código, sitemap, canonical, OG e `llms.txt` já apontam para ele). Falta: Search Console com o domínio novo.
+4.1. Revisar a copy de sistemas e apps (processo, "telas aprovadas antes do código", itens de escopo) e mandar os projetos de sistema/app para o portfólio.
 5. Retrato profissional ≥ 1000px.
 6. Dados reais dos 5 sites do portfólio (leads, velocidade, posição no Google), se quiser exibir.
 7. Atualizar o portfólio em PDF: @thalyta.web e WhatsApp novo.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thalytalucena.vercel.app/sitemap.xml
+Sitemap: https://thalyta.click/sitemap.xml

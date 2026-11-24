@@ -7,7 +7,7 @@ import { track } from './tracking.js?v=20261026';
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const UTM_STORAGE = 'lp_utms';
-const INTERESSES = ['site', 'trafego', 'ambos'];
+const INTERESSES = ['landing_page', 'site', 'sistema', 'app'];
 
 // UTMs da URL; sem elas, as guardadas na sessão (a visita pode chegar por uma página interna).
 function incomingUtms() {

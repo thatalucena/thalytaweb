@@ -8,7 +8,7 @@
 // A chave do Supabase fica só aqui, nas variáveis de ambiente da Vercel.
 
 import { createHash, randomBytes } from 'node:crypto';
-import { calcularScore } from '../assets/js/fluxo.js';
+import { calcularScore, campoObjetivo } from '../assets/js/fluxo.js';
 import { validarPedido } from '../server/validar.js';
 import { banco } from '../server/banco.js';
 import { enviarParaPlanilha } from '../server/planilha.js';
@@ -51,11 +51,12 @@ function camposDoEnvio(dados) {
   return {
     status: 'completo',
     respostas: r,
-    faixa_verba: r.verba || null,
-    faixa_site: r.investimento_site || null,
+    // faixa_verba ficou do antigo ramo de tráfego (leads antigos); os novos usam só faixa_site.
+    faixa_verba: null,
+    faixa_site: r.investimento_site || r.investimento_sistema || null,
     inicio: r.inicio || null,
     cidade: r.cidade || null,
-    objetivo: (interesse === 'trafego' ? r.objetivo_anuncios : r.objetivo_site) || null,
+    objetivo: r[campoObjetivo(interesse)] || null,
     consentimento: true,
     consentimento_em: new Date().toISOString(),
     score: calcularScore(interesse, r),

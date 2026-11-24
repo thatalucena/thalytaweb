@@ -24,10 +24,10 @@ async function chamar(body, { ip, method = 'POST' } = {}) {
 
 const contato = { nome: 'Ana Paula', whatsapp: '(85) 9 9812-4471', email: 'Ana@LojaDaAna.com.br', interesse: 'site' };
 const respostasSite = {
-  tipo_site: 'Landing page', oferta: 'Moda feminina', tem_site: 'Ainda não tenho',
+  tipo_site: 'Institucional', oferta: 'Moda feminina', tem_site: 'Ainda não tenho',
   objetivo_site: 'Receber contatos', publico: 'Mulheres de 25 a 45 anos', investimento_site: 'R$ 3.000 a 5.000',
   inicio: 'Em até 30 dias', extra: '',
-  verba: 'Acima de R$ 15.000', // de outro ramo: precisa ser descartado
+  investimento_sistema: 'Acima de R$ 30.000', // de outro ramo: precisa ser descartado
 };
 
 test('GET é recusado', async () => {
@@ -58,8 +58,9 @@ test('parcial cria, atualiza e o completo fecha o mesmo registro', async () => {
   const final = memoriaLocal.rows.get(parcial.data.id);
   assert.equal(final.status, 'completo');
   assert.equal(final.faixa_site, 'R$ 3.000 a 5.000');
-  assert.equal(final.faixa_verba, null, 'verba de outro ramo descartada');
-  assert.equal(final.respostas.verba, undefined);
+  assert.equal(final.faixa_verba, null);
+  assert.equal(final.respostas.investimento_sistema, undefined, 'resposta de outro ramo descartada');
+  assert.equal(final.objetivo, 'Receber contatos');
   assert.equal(final.score, 3 + 2 + 0 + 1);
   assert.equal(final.consentimento, true);
   assert.ok(final.consentimento_em);
@@ -83,6 +84,30 @@ test('validação no servidor devolve os campos com erro', async () => {
   assert.ok(res.data.campos.whatsapp);
   assert.ok(res.data.campos.tipo_site);
   assert.ok(res.data.campos.consentimento);
+});
+
+test('ramo sistema grava faixa, objetivo e score próprios', async () => {
+  const res = await chamar({
+    acao: 'completo',
+    contato: { ...contato, interesse: 'sistema' },
+    respostas: {
+      tipo_sistema: 'Painel de gestão', descricao: 'Controlar agenda e pagamentos', usuarios: 'Minha equipe',
+      oferta: 'Clínica de estética', hoje_usa: 'Planilha, papel ou WhatsApp', investimento_sistema: 'R$ 15.000 a 30.000',
+      inicio: 'Agora', extra: '',
+    },
+    consentimento: true,
+  });
+  assert.equal(res.statusCode, 200);
+  const row = memoriaLocal.rows.get(res.data.id);
+  assert.equal(row.interesse, 'sistema');
+  assert.equal(row.faixa_site, 'R$ 15.000 a 30.000');
+  assert.equal(row.objetivo, 'Painel de gestão');
+  assert.equal(row.score, 3 + 3 + 1 + 1);
+});
+
+test('tráfego não é mais um interesse aceito', async () => {
+  const res = await chamar({ acao: 'parcial', contato: { ...contato, interesse: 'trafego' } });
+  assert.equal(res.statusCode, 422);
 });
 
 test('formato inválido é recusado', async () => {

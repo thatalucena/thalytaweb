@@ -952,15 +952,33 @@
 
 .choose-card--oliva .icon-circle { background: var(--vinho); color: var(--oliva); }
 
-@media (min-width: 900px) {
+.choose-card--branco {
+  background: var(--branco);
+  color: var(--vinho);
+}
+
+.choose-card--branco .icon-circle { background: var(--oliva); color: var(--vinho); }
+
+/* Quatro caminhos: 2 por linha no tablet, 4 lado a lado em telas largas. */
+@media (min-width: 700px) {
   .choose__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
-  .choose-card { min-height: 340px; padding: 32px; }
-  .choose__grid li:nth-child(1) .choose-card { rotate: -1.5deg; }
-  .choose__grid li:nth-child(3) .choose-card { rotate: 1.5deg; }
+  .choose-card { min-height: 300px; padding: 32px; }
+  .choose__grid li:nth-child(odd) .choose-card { rotate: -1deg; }
+  .choose__grid li:nth-child(even) .choose-card { rotate: 1deg; }
+}
+
+@media (min-width: 1200px) {
+  .choose__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .choose-card { min-height: 340px; padding: 28px; }
+  .choose-card__title { font-size: 34px; line-height: 34px; }
+  .choose-card__text { padding-right: 52px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1074,6 +1092,18 @@
   width: 24%;
 }
 
+.project--wide .project__media {
+  padding: 28px 28px 40px;
+}
+
+.project--wide .browser { width: 82%; }
+
+.project--wide .phone {
+  right: 24px;
+  bottom: 20px;
+  width: 18%;
+}
+
 .project--featured .project__body {
   background: var(--vinho);
   color: var(--creme);
@@ -1090,7 +1120,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project--featured {
+  .project--featured,
+  .project--wide {
     grid-column: span 2;
   }
 }
@@ -1120,6 +1151,17 @@
 
   .portfolio__grid .project:nth-child(2) { rotate: 1deg; }
   .portfolio__grid .project:nth-child(5) { rotate: -1deg; }
+
+  /* Sistema em destaque na última linha, ocupando a largura toda. */
+  .project--wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .project--wide .project__media { flex: 1.4; display: flex; align-items: center; }
+  .project--wide .project__body { flex: 1; justify-content: center; }
+  .project--wide .project__body .link-arrow { margin-top: 8px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1713,6 +1755,20 @@
   .price-card__value { font-size: 64px; line-height: 62px; }
   .price-card:first-child { rotate: -1deg; }
   .price-card--featured { rotate: 1deg; }
+}
+
+/* Home: três cartões de preço (landing page, site, sistema e app). */
+.pricing__grid--3 { max-width: 1240px; }
+
+@media (min-width: 800px) and (max-width: 1099px) {
+  .pricing__grid--3 .price-card--featured { grid-column: 1 / -1; rotate: 0deg; }
+}
+
+@media (min-width: 1100px) {
+  .pricing__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pricing__grid--3 .price-card { padding: 36px 30px; }
+  .pricing__grid--3 .price-card__value { font-size: 56px; line-height: 56px; }
+  .pricing__grid--3 .price-card:nth-child(2) { rotate: 0.5deg; }
 }
 
 /* --------------------------------------------------------------------------

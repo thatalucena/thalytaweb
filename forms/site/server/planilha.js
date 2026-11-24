@@ -8,7 +8,7 @@ const TIMEOUT = 5000;
 
 function resumo(respostas) {
   return Object.entries(respostas || {})
-    .filter(([id]) => !['cidade', 'inicio', 'verba', 'investimento_site'].includes(id))
+    .filter(([id]) => !['cidade', 'inicio', 'verba', 'investimento_site', 'investimento_sistema'].includes(id))
     .map(([id, valor]) => `${PERGUNTAS[id] ? PERGUNTAS[id].label : id}: ${Array.isArray(valor) ? valor.join(', ') : valor}`)
     .join(' | ');
 }

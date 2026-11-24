@@ -15,11 +15,12 @@ create table if not exists public.leads (
   nome             text not null,
   whatsapp         text not null,          -- só dígitos, com DDD (sem o 55)
   email            text not null,
-  interesse        text not null check (interesse in ('trafego', 'site', 'ambos')),
+  interesse        text not null check (interesse in ('landing_page', 'site', 'sistema', 'app', 'trafego', 'ambos')),
+                                           -- trafego e ambos: só leads antigos (até 11/2026)
 
   respostas        jsonb not null default '{}'::jsonb,  -- todas as perguntas do ramo
-  faixa_verba      text,                   -- verba mensal de anúncios (tráfego e os dois)
-  faixa_site       text,                   -- valor pretendido para o site (ramo site)
+  faixa_verba      text,                   -- verba de anúncios: só leads antigos do ramo tráfego
+  faixa_site       text,                   -- valor pretendido para o projeto (LP, site, sistema ou app)
   inicio           text,
   cidade           text,
   objetivo         text,

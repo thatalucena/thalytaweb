@@ -4,10 +4,14 @@
 // Para mudar uma pergunta, uma opção ou um peso do score, mude só aqui.
 
 export const INTERESSES = {
-  trafego: 'Tráfego pago',
+  landing_page: 'Landing page',
   site: 'Site',
-  ambos: 'Os dois',
+  sistema: 'Sistema',
+  app: 'App',
 };
+
+// Sistema e app têm faixas de investimento e perguntas próprias.
+const ehProjetoGrande = (interesse) => interesse === 'sistema' || interesse === 'app';
 
 const INICIO = [
   { value: 'Agora', score: 3 },
@@ -41,9 +45,9 @@ export const PERGUNTAS = {
     max: 120,
   },
   interesse: {
-    label: 'Você está buscando',
+    label: 'O que você quer construir?',
     type: 'cards',
-    cols: 3,
+    cols: 2,
     options: Object.entries(INTERESSES).map(([value, label]) => ({ value, label })),
   },
 
@@ -51,7 +55,7 @@ export const PERGUNTAS = {
     label: 'Tipo de site',
     type: 'cards',
     cols: 2,
-    options: ['Institucional', 'Venda', 'Apresentação', 'Portfólio', 'Landing page', 'E-commerce', 'Link da bio', 'Catálogo fixo'].map((value) => ({ value })),
+    options: ['Institucional', 'Venda', 'Apresentação', 'Portfólio', 'E-commerce', 'Link da bio', 'Catálogo fixo', 'Outro'].map((value) => ({ value })),
   },
   oferta: {
     label: 'O que você vende ou oferece?',
@@ -97,71 +101,67 @@ export const PERGUNTAS = {
     ],
   },
 
-  canais: {
-    label: 'Por onde você vende hoje?',
-    type: 'chips-multi',
-    options: ['Loja física', 'WhatsApp', 'Instagram', 'Site', 'Marketplace', 'Outro'].map((value) => ({ value })),
-  },
-  cidade: {
-    label: 'Em qual cidade ou região você atende?',
-    type: 'text',
-    placeholder: 'Ex.: Messejana, Fortaleza',
-    autocomplete: 'address-level2',
-    max: 120,
-  },
-  frequencia: {
-    label: 'Com que frequência você posta?',
-    type: 'chips',
-    options: ['Todo dia', 'Algumas vezes na semana', 'De vez em quando', 'Não posto'].map((value) => ({ value })),
-  },
-  producao: {
-    label: 'Quem produz o conteúdo?',
-    type: 'chips',
-    options: ['Eu mesmo', 'Funcionário', 'Agência ou freelancer', 'Ninguém'].map((value) => ({ value })),
-  },
-  ja_anuncia: {
-    label: 'Você já anuncia?',
-    type: 'cards',
-    options: [
-      { value: 'Sim', score: 1 },
-      { value: 'Já anunciei e parei', score: 1 },
-      { value: 'Nunca anunciei', score: 0 },
-    ],
-  },
-  objetivo_anuncios: {
-    label: 'Principal objetivo',
-    type: 'chips',
-    options: [
-      { value: 'Mais mensagens no WhatsApp', score: 1 },
-      { value: 'Mais vendas online', score: 1 },
-      { value: 'Mais clientes na loja', score: 1 },
-      { value: 'Mais seguidores', score: 1 },
-      { value: 'Outro', score: 0 },
-    ],
-  },
-  plataforma: {
-    label: 'Onde quer anunciar?',
-    type: 'chips',
-    options: ['Meta', 'Google', 'Os dois', 'Não sei'].map((value) => ({ value })),
-  },
-  verba: {
-    label: 'Quanto pode investir em anúncios por mês?',
+  tipo_sistema: {
+    label: 'Que tipo de sistema?',
     type: 'cards',
     cols: 2,
     options: [
-      { value: 'Até R$ 1.000', score: 0 },
-      { value: 'R$ 1.000 a 3.000', score: 2 },
-      { value: 'R$ 3.000 a 7.000', score: 3 },
-      { value: 'R$ 7.000 a 15.000', score: 4 },
-      { value: 'Acima de R$ 15.000', score: 4 },
-      { value: 'Ainda não sei', score: 0 },
+      { value: 'Painel de gestão', score: 1 },
+      { value: 'Área do cliente', score: 1 },
+      { value: 'Agendamento ou reservas', score: 1 },
+      { value: 'Controle interno', score: 1 },
+      { value: 'Plataforma com login', score: 1 },
+      { value: 'Outro', score: 0 },
     ],
   },
-  meta_3_meses: {
-    label: 'Onde você quer que o negócio esteja daqui a 3 meses?',
+  tipo_app: {
+    label: 'Que tipo de app?',
+    type: 'cards',
+    cols: 2,
+    options: [
+      { value: 'Para os meus clientes', score: 1 },
+      { value: 'Para a minha equipe', score: 1 },
+      { value: 'Loja ou delivery', score: 1 },
+      { value: 'Agendamento ou reservas', score: 1 },
+      { value: 'Outro', score: 0 },
+    ],
+  },
+  descricao: {
+    label: 'O que o sistema precisa fazer?',
     type: 'text',
-    placeholder: 'Ex.: com o delivery cheio nos fins de semana',
+    placeholder: 'Ex.: controlar agenda, clientes e pagamentos da clínica',
     max: 200,
+  },
+  usuarios: {
+    label: 'Quem vai usar?',
+    type: 'chips',
+    options: ['Só eu', 'Minha equipe', 'Meus clientes', 'Equipe e clientes'].map((value) => ({ value })),
+  },
+  plataforma_app: {
+    label: 'Onde o app precisa funcionar?',
+    type: 'chips',
+    options: ['Android e iPhone', 'Só Android', 'Só iPhone', 'Ainda não sei'].map((value) => ({ value })),
+  },
+  hoje_usa: {
+    label: 'Como você resolve isso hoje?',
+    type: 'cards',
+    options: [
+      { value: 'Planilha, papel ou WhatsApp', score: 1 },
+      { value: 'Uso outro sistema', score: 1 },
+      { value: 'Ainda não resolvo', score: 0 },
+    ],
+  },
+  investimento_sistema: {
+    label: 'Qual valor pretende investir no projeto?',
+    type: 'cards',
+    cols: 2,
+    options: [
+      { value: 'Até R$ 5.000', score: 0 },
+      { value: 'R$ 5.000 a 15.000', score: 2 },
+      { value: 'R$ 15.000 a 30.000', score: 3 },
+      { value: 'Acima de R$ 30.000', score: 4 },
+      { value: 'Ainda não sei', score: 0 },
+    ],
   },
   inicio: {
     label: 'Quando você quer começar?',
@@ -188,7 +188,36 @@ export const ETAPA_CONTATO = {
   campos: [em('nome'), em('whatsapp'), em('email'), em('interesse')],
 };
 
+const ULTIMA = (placeholder) => ({
+  nome: 'início e envio',
+  titulo: ['Quando a gente ', 'começa', '?'],
+  sub: 'Última etapa. Depois disso eu te chamo no WhatsApp.',
+  campos: [em('inicio'), em('extra', placeholder ? { placeholder } : {})],
+});
+
 export const RAMOS = {
+  landing_page: [
+    {
+      id: 'lp_oferta',
+      nome: 'oferta',
+      titulo: ['O que a página vai ', 'oferecer', '?'],
+      sub: 'Uma landing page faz uma coisa só, e faz bem. Me conta qual.',
+      campos: [em('oferta', { label: 'O que você quer divulgar na página?', placeholder: 'Ex.: avaliação gratuita na clínica' }), em('tem_site')],
+    },
+    {
+      id: 'lp_objetivo',
+      nome: 'objetivo e público',
+      titulo: ['Pra quem é a ', 'página', '?'],
+      sub: 'Isso define a ordem do que o seu cliente vai ler.',
+      campos: [
+        em('objetivo_site', { label: 'Principal objetivo da página' }),
+        em('publico'),
+        em('investimento_site', { label: 'Qual valor pretende investir na landing page?' }),
+      ],
+    },
+    { id: 'lp_inicio', ...ULTIMA('Ex.: já tenho os textos e as fotos do produto.') },
+  ],
+
   site: [
     {
       id: 'site_tipo',
@@ -204,90 +233,55 @@ export const RAMOS = {
       sub: 'Isso define a ordem do que o seu cliente vai ler.',
       campos: [em('objetivo_site', { label: 'Principal objetivo' }), em('publico'), em('investimento_site')],
     },
-    {
-      id: 'site_inicio',
-      nome: 'início e envio',
-      titulo: ['Quando a gente ', 'começa', '?'],
-      sub: 'Última etapa. Depois disso eu te chamo no WhatsApp.',
-      campos: [em('inicio'), em('extra')],
-    },
+    { id: 'site_inicio', ...ULTIMA() },
   ],
 
-  trafego: [
+  sistema: [
     {
-      id: 'trafego_negocio',
-      nome: 'negócio',
-      titulo: ['O que você ', 'vende', '?'],
-      sub: 'Quero entender onde o seu cliente já te encontra.',
-      campos: [em('oferta', { placeholder: 'Ex.: açaí e lanches, delivery' }), em('canais'), em('cidade')],
+      id: 'sistema_tipo',
+      nome: 'tipo e função',
+      titulo: ['Que tipo de ', 'sistema', '?'],
+      sub: 'Escolha o que mais se parece com o que você imagina.',
+      campos: [em('tipo_sistema'), em('descricao'), em('usuarios')],
     },
     {
-      id: 'trafego_redes',
-      nome: 'redes e anúncios',
-      titulo: ['Como estão as suas ', 'redes', '?'],
-      sub: 'Sem julgamento. Isso me ajuda a saber por onde começar.',
-      campos: [em('frequencia'), em('producao'), em('ja_anuncia')],
-    },
-    {
-      id: 'trafego_objetivo',
-      nome: 'objetivo e verba',
-      titulo: ['O que você quer dos ', 'anúncios', '?'],
-      sub: 'A verba é paga direto na plataforma e fica à parte da gestão.',
-      campos: [em('objetivo_anuncios'), em('plataforma'), em('verba')],
-    },
-    {
-      id: 'trafego_meta',
-      nome: 'meta e envio',
-      titulo: ['Daqui a ', '3 meses', ''],
-      sub: 'Última etapa. Depois disso eu te chamo no WhatsApp.',
+      id: 'sistema_hoje',
+      nome: 'negócio e investimento',
+      titulo: ['Como funciona ', 'hoje', '?'],
+      sub: 'Entender a rotina atual me ajuda a desenhar o sistema certo.',
       campos: [
-        em('meta_3_meses'),
-        em('inicio', { label: 'Quando quer começar?' }),
-        em('extra', { placeholder: 'Ex.: já impulsionei posts no Instagram e não tive retorno.' }),
+        em('oferta', { label: 'Qual é o seu negócio?', placeholder: 'Ex.: clínica de estética com 3 profissionais' }),
+        em('hoje_usa'),
+        em('investimento_sistema'),
       ],
     },
+    { id: 'sistema_inicio', ...ULTIMA('Ex.: hoje controlo tudo numa planilha e perco horários.') },
   ],
 
-  ambos: [
+  app: [
     {
-      id: 'ambos_site',
-      nome: 'site e negócio',
-      titulo: ['Que tipo de ', 'site', '?'],
-      sub: 'Começo pelo site porque é ele que recebe o clique do anúncio.',
-      campos: [em('tipo_site'), em('oferta', { placeholder: 'Ex.: clínica de fisioterapia' }), em('cidade', { placeholder: 'Ex.: Aldeota, Fortaleza' })],
-    },
-    {
-      id: 'ambos_publico',
-      nome: 'objetivo e público',
-      titulo: ['Pra quem é o ', 'negócio', '?'],
-      sub: 'Uma resposta curta já me ajuda muito.',
-      campos: [em('objetivo_site'), em('publico', { placeholder: 'Ex.: adultos com dor crônica e atletas amadores' }), em('canais')],
-    },
-    {
-      id: 'ambos_redes',
-      nome: 'redes',
-      titulo: ['Como estão as suas ', 'redes', '?'],
-      sub: 'Sem julgamento. Isso me ajuda a saber por onde começar.',
-      campos: [em('frequencia'), em('producao'), em('ja_anuncia')],
-    },
-    {
-      id: 'ambos_anuncios',
-      nome: 'anúncios',
-      titulo: ['E os ', 'anúncios', '?'],
-      sub: 'A verba é paga direto na plataforma e fica à parte da gestão.',
-      campos: [em('plataforma'), em('verba'), em('objetivo_anuncios', { label: 'Objetivo dos anúncios' })],
-    },
-    {
-      id: 'ambos_meta',
-      nome: 'meta e envio',
-      titulo: ['Daqui a ', '3 meses', ''],
-      sub: 'Última etapa. Depois disso eu te chamo no WhatsApp.',
+      id: 'app_tipo',
+      nome: 'tipo e função',
+      titulo: ['Que tipo de ', 'app', '?'],
+      sub: 'Escolha o que mais se parece com o que você imagina.',
       campos: [
-        em('meta_3_meses', { placeholder: 'Ex.: agenda cheia de segunda a sábado' }),
-        em('inicio', { label: 'Quando quer começar?' }),
-        em('extra', { placeholder: 'Ex.: meu site atual não aparece no Google e quero anunciar no Instagram.' }),
+        em('tipo_app'),
+        em('descricao', { label: 'O que o app precisa fazer?', placeholder: 'Ex.: o cliente agenda horário e recebe lembrete' }),
+        em('plataforma_app'),
       ],
     },
+    {
+      id: 'app_hoje',
+      nome: 'negócio e investimento',
+      titulo: ['Como funciona ', 'hoje', '?'],
+      sub: 'Entender a rotina atual me ajuda a desenhar o app certo.',
+      campos: [
+        em('oferta', { label: 'Qual é o seu negócio?', placeholder: 'Ex.: delivery de marmitas no centro' }),
+        em('hoje_usa'),
+        em('investimento_sistema'),
+      ],
+    },
+    { id: 'app_inicio', ...ULTIMA('Ex.: já tenho a identidade visual e uma ideia das telas.') },
   ],
 };
 
@@ -378,8 +372,8 @@ export function validarCampo(id, value) {
 // --------------------------------------------------------------------------
 // Score (0 a 9), calculado no servidor
 // --------------------------------------------------------------------------
-// Investimento: verba de anúncio (tráfego e os dois) ou valor do site (ramo site), 0 a 4.
-// Início: 0 a 3. Já anuncia ou já tem site: +1. Objetivo claro (fora "Outro"): +1.
+// Investimento: valor pretendido (faixas de LP e site, ou de sistema e app), 0 a 4.
+// Início: 0 a 3. Já tem site ou já resolve de algum jeito: +1. Objetivo ou tipo claro (fora "Outro"): +1.
 // 5 ou mais: chamar no mesmo dia.
 
 const pontos = (id, value) => {
@@ -387,16 +381,18 @@ const pontos = (id, value) => {
   return option && option.score ? option.score : 0;
 };
 
+// Campo que define o objetivo do lead em cada ramo (também vai para a coluna "objetivo").
+export const campoObjetivo = (interesse) => ({ sistema: 'tipo_sistema', app: 'tipo_app' })[interesse] || 'objetivo_site';
+
 export function calcularScore(interesse, respostas) {
   const r = respostas || {};
+  const grande = ehProjetoGrande(interesse);
   let score = 0;
 
-  score += interesse === 'site' ? pontos('investimento_site', r.investimento_site) : pontos('verba', r.verba);
+  score += grande ? pontos('investimento_sistema', r.investimento_sistema) : pontos('investimento_site', r.investimento_site);
   score += pontos('inicio', r.inicio);
-  score += interesse === 'site' ? pontos('tem_site', r.tem_site) : pontos('ja_anuncia', r.ja_anuncia);
-
-  const objetivo = interesse === 'trafego' ? pontos('objetivo_anuncios', r.objetivo_anuncios) : pontos('objetivo_site', r.objetivo_site);
-  score += objetivo;
+  score += grande ? pontos('hoje_usa', r.hoje_usa) : pontos('tem_site', r.tem_site);
+  score += pontos(campoObjetivo(interesse), r[campoObjetivo(interesse)]);
 
   return Math.min(9, score);
 }

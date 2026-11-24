@@ -8,7 +8,7 @@ export const CONFIG = {
   // Formulário em etapas (forms/site, projeto Vercel contatothalyta).
   // "Quero meu diagnóstico" abre com as UTMs da bio e pagina_origem=link_da_bio.
   // Vazio = volta a abrir o WhatsApp com a mensagem de diagnóstico.
-  formUrl: 'https://contatothalyta.vercel.app/',
+  formUrl: 'https://contato.thalyta.click/',
 
   // IDs de medição. Vazio = a tag não carrega.
   gaId: '',
@@ -23,7 +23,7 @@ export const CONFIG = {
 };
 
 export const WHATSAPP_MESSAGES = {
-  conversa: 'Oi, Thalyta! Vim pelo Instagram e quero conversar sobre site e anúncios.',
+  conversa: 'Oi, Thalyta! Vim pelo Instagram e quero conversar sobre o meu projeto.',
   diagnostico: 'Oi, Thalyta! Vim pelo Instagram e quero meu diagnóstico.',
 };
 

@@ -5,7 +5,7 @@ export const CONFIG = {
   // WhatsApp com DDI + DDD, só números.
   whatsapp: '5585994249599',
   instagram: 'https://www.instagram.com/thalyta.web/',
-  privacidade: 'https://thalytalucena.vercel.app/politica-de-privacidade',
+  privacidade: 'https://thalyta.click/politica-de-privacidade',
 
   // Rota da API (mesmo projeto Vercel).
   api: '/api/lead',
